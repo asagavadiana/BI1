@@ -1,0 +1,19 @@
+DATA QUALITY REPORT
+===================
+PM2.5 rows after long transformation: 1920
+Health rows after filtering: 1944
+Final fact rows: 1424
+Final countries: 178
+Years: 2010-2017
+
+Missing values in final fact table:
+fact_id                           0
+country_key                       0
+date_key                          0
+pm25_exposure                     0
+life_expectancy                   0
+infant_mortality_rate           225
+gdp_per_capita                   24
+diet_calories_animal_protein    806
+diet_calories_fat               806
+dtype: int64
