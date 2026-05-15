@@ -1,7 +1,0 @@
-indicator_key,indicator_name,indicator_category,source_dataset
-1,PM2.5 exposure,Environment,PM2.5 Global Air Pollution 2010-2017
-2,Life Expectancy,Health,"Global Health, Nutrition, Mortality and Economic Data"
-3,Infant Mortality Rate,Mortality,"Global Health, Nutrition, Mortality and Economic Data"
-4,GDP per Capita,Economy,"Global Health, Nutrition, Mortality and Economic Data"
-5,Diet Calories Animal Protein,Nutrition,"Global Health, Nutrition, Mortality and Economic Data"
-6,Diet Calories Fat,Nutrition,"Global Health, Nutrition, Mortality and Economic Data"

@@ -69,8 +69,6 @@ def main():
         "Life Expectancy",
         "Infant Mortality Rate",
         "GDP per Capita",
-        "Diet Calories Animal Protein",
-        "Diet Calories Fat",
     ]
 
     health_selected = health[selected_columns].copy()
@@ -88,8 +86,6 @@ def main():
             "Life Expectancy": "life_expectancy",
             "Infant Mortality Rate": "infant_mortality_rate",
             "GDP per Capita": "gdp_per_capita",
-            "Diet Calories Animal Protein": "diet_calories_animal_protein",
-            "Diet Calories Fat": "diet_calories_fat",
         }
     )
 
@@ -101,8 +97,6 @@ def main():
         "life_expectancy",
         "infant_mortality_rate",
         "gdp_per_capita",
-        "diet_calories_animal_protein",
-        "diet_calories_fat",
     ]
 
     for col in measure_columns:
@@ -132,46 +126,6 @@ def main():
 
     dim_date = pd.DataFrame({"year": sorted(integrated["year"].unique())})
     dim_date.insert(0, "date_key", range(1, len(dim_date) + 1))
-    dim_date["period_label"] = dim_date["year"].astype(str)
-
-    dim_indicator_selection = pd.DataFrame(
-        [
-            {
-                "indicator_name": "PM2.5 exposure",
-                "indicator_category": "Environment",
-                "source_dataset": "PM2.5 Global Air Pollution 2010-2017",
-            },
-            {
-                "indicator_name": "Life Expectancy",
-                "indicator_category": "Health",
-                "source_dataset": "Global Health, Nutrition, Mortality and Economic Data",
-            },
-            {
-                "indicator_name": "Infant Mortality Rate",
-                "indicator_category": "Mortality",
-                "source_dataset": "Global Health, Nutrition, Mortality and Economic Data",
-            },
-            {
-                "indicator_name": "GDP per Capita",
-                "indicator_category": "Economy",
-                "source_dataset": "Global Health, Nutrition, Mortality and Economic Data",
-            },
-            {
-                "indicator_name": "Diet Calories Animal Protein",
-                "indicator_category": "Nutrition",
-                "source_dataset": "Global Health, Nutrition, Mortality and Economic Data",
-            },
-            {
-                "indicator_name": "Diet Calories Fat",
-                "indicator_category": "Nutrition",
-                "source_dataset": "Global Health, Nutrition, Mortality and Economic Data",
-            },
-        ]
-    )
-
-    dim_indicator_selection.insert(
-        0, "indicator_key", range(1, len(dim_indicator_selection) + 1)
-    )
 
     fact = integrated.merge(
         dim_country,
@@ -190,8 +144,6 @@ def main():
             "life_expectancy",
             "infant_mortality_rate",
             "gdp_per_capita",
-            "diet_calories_animal_protein",
-            "diet_calories_fat",
         ]
     ].copy()
 
@@ -200,9 +152,6 @@ def main():
     fact_final.to_csv(PROCESSED_DIR / "fact_country_year_indicators.csv", index=False)
     dim_country.to_csv(PROCESSED_DIR / "dim_country.csv", index=False)
     dim_date.to_csv(PROCESSED_DIR / "dim_date.csv", index=False)
-    dim_indicator_selection.to_csv(
-        PROCESSED_DIR / "dim_indicator_selection.csv", index=False
-    )
 
     report = []
     report.append("DATA QUALITY REPORT")
